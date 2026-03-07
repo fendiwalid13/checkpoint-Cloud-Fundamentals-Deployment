@@ -41,10 +41,46 @@ exports.SignIn=async(req,res)=>{
         const payload ={ id: found._id }
         var token = jwt.sign(payload, process.env.privateKey)
         res.status(200).send({msg : "Connected",token,found})
-
-
-        
+ 
     } catch (error) {
         res.status(500).send({errors:[{msg:"could not log in"}]})
+    }
+}
+exports.UpdateProfil=async(req,res)=>{
+       try {
+        const {id}= req.params
+        await User.findByIdAndUpdate(id,{$set:req.body})
+        res.status(200).send({msg:"Prodil updated"})
+    } catch (error) {
+        res.status(500).send({errors:[{msg:"could not update the profil"}]})
+    }
+}
+
+exports.DeleteProfil=async(req,res)=>{
+       try {
+        const {id}= req.params
+        await User.findByIdAndDelete(id)
+        res.status(200).send({msg:"Prodil is deleted"})
+    } catch (error) {
+        res.status(500).send({errors:[{msg:"could not delete the profil"}]})
+    }
+}
+
+exports.getAllUsers=async(req,res)=>{
+       try {
+         const users= await User.find()
+        res.status(200).send({msg:"List of Users",users})
+    } catch (error) {
+        res.status(500).send({errors:[{msg:"could not get the list of Users"}]})
+    }
+}
+
+exports.DeleteUser=async(req,res)=>{
+       try {
+        const {id}= req.params
+        await User.findByIdAndDelete(id)
+        res.status(200).send({msg:"User is deleted"})
+    } catch (error) {
+        res.status(500).send({errors:[{msg:"could not delete the user"}]})
     }
 }

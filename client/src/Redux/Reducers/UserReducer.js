@@ -1,9 +1,10 @@
 
-import { CURRENTUSER, FAIL, LOGIN, LOGOUT, REGISTER } from "../ActionTypes/UserTypes"
+import { CURRENTUSER, FAIL, GETALLUSERS, LOGIN, LOGOUT, REGISTER } from "../ActionTypes/UserTypes"
 
 const initialState={
     user:{},
-    errors:[]
+    errors:[],
+    users:[]
 }
 const UserReducer=(state=initialState,action)=>{
     switch (action.type) {
@@ -18,6 +19,8 @@ const UserReducer=(state=initialState,action)=>{
           case LOGOUT: 
           localStorage.removeItem('token')
           return {...state, user:{},errors:[]}
+          case GETALLUSERS: return {...state,users:action.payload}
+          
  
 
     

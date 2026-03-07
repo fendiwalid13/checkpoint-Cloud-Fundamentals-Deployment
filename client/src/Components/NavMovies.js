@@ -1,3 +1,4 @@
+import './NavMovies.css'
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
@@ -11,16 +12,22 @@ const NavUsers = () => {
   const navigate=useNavigate()
   const dispatch=useDispatch()
   return (
-      <Navbar bg="dark" data-bs-theme="dark">
+      <Navbar className="custom-navbar" expand="lg" variant="dark">
         <Container>
-          <Navbar.Brand >NavUsers</Navbar.Brand>
+          <Navbar.Brand >NavMovies</Navbar.Brand>
           <Nav className="me-auto">
             <Nav.Link as={Link} to='/'>Home</Nav.Link>
+            <Nav.Link as={Link} to='/ListMovies'>List of Movies</Nav.Link>
             {
               token && user ?
               <>
-            <Nav.Link>Profil</Nav.Link>
-            <Nav.Link onClick={()=>{dispatch(logout()); navigate('/')}} >Logout</Nav.Link>
+        
+            <Nav.Link as={Link} to='/Profil'>Profil</Nav.Link>
+            <Nav.Link as={Link} to='/AddMovie'>Add Movie</Nav.Link>
+                  {
+                user.role == 'admin' && <Nav.Link as={Link} to='/ListUsers'>List of Users</Nav.Link>
+              }
+
               </>
                :
               <>

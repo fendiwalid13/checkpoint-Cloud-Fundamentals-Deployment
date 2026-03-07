@@ -2,7 +2,7 @@ const { body,validationResult } = require('express-validator');
 
 exports.validSignUp= [
     body('email','wrong format email').isEmail(),
-    body('password','wrong password format').isLength({min:8}).isAlphanumeric(),
+    body('password','wrong password format').isLength({min:8}).bail().isAlphanumeric(),
 ]
 
 exports.validation=(req,res,next)=>{
